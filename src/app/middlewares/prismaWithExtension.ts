@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
-import { User } from '../../generated/client';
+import { prisma } from '../../shared/prisma';
+import { User } from '@prisma/client';
 
 const prismaWithExtensions = prisma.$extends({
   model: {

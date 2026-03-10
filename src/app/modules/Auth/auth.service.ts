@@ -5,8 +5,6 @@ import httpStatus from "http-status";
 import ApiError from "../../../errors/ApiError";
 import { JWTHelpers } from "../../../helpers/jwtHelper";
 import emailSender from "./emailSender";
-import { EmailTemplates } from "./emailTemplates";
-import { UserStatus } from "../../../generated/enums";
 import { prisma } from "../../../shared/prisma";
 
 interface ChangePasswordPayload {

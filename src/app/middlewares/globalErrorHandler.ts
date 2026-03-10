@@ -8,7 +8,7 @@ import handleZodError from "../../errors/handleZodError";
 import handleClientError from "../../errors/handleClientError";
 import ApiError from "../../errors/ApiError";
 import config from "../../config";
-import { Prisma } from "../../generated";
+import { Prisma } from "@prisma/client";
 
 const GlobalErrorHandler = (
   error: any,

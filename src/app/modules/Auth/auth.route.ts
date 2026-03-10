@@ -3,7 +3,7 @@ import auth from "../../middlewares/auth";
 import { AuthControllers } from "./auth.controller";
 import { AuthValidator } from "./auth.validation";
 import { validateRequest } from "../../middlewares/validateRequest";
-import { UserRole } from "../../../generated";
+import { UserRole } from "@prisma/client";
 
 const router = Router();
 

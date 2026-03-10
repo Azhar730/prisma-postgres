@@ -6,8 +6,8 @@ const port = 4000
 // const port = config.port
 
 async function main() {
-  const server: Server = app.listen(port, () => {
-    console.log("Livieeo is listening on port", port);
+  app.listen(port, () => {
+    console.log("Postgres is listening on port", port);
   });
 }
 main()

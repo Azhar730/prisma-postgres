@@ -41,10 +41,9 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-// app.use(visitorLogger);
 
 app.get("/", (req: Request, res: Response) => {
-    res.send("Hello from Livieeo!");
+    res.send("Hello from Postgres!");
 });
 
 app.use(router);

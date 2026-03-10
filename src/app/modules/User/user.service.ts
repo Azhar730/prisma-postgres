@@ -2,9 +2,15 @@ import ApiError from "../../../errors/ApiError";
 import httpStatus from "http-status";
 import bcrypt from "bcrypt";
 import { prisma } from "../../../shared/prisma";
-import { Prisma, UserRole } from "../../../generated";
+import { User, UserRole } from "@prisma/client";
+import { fileUploader } from "../../../helpers/fileUploader";
+import { IFile } from "../../../interfaces/file";
 
-const createUserIntoDB = async (payload: Prisma.UserCreateInput) => {
+const createUserIntoDB = async (payload: User,photoUrl:IFile) => {
+    if (photoUrl) {
+    const uploadPhoto = await fileUploader.uploadToCloudinary(photoUrl);
+    payload.photoUrl = uploadPhoto?.secure_url ?? "";
+  }
 
     const user = await prisma.user.findUnique({
         where: {
